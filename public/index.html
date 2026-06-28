@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0D2219;--s1:#142D1F;--s2:#1A3A28;--s3:#1F4D3D;--cr:#F5F1E8;--c2:#D4CFC4;--c3:#9DB5A8;--c4:#6B8A7A;--gl:#4A9478;--acc:#8FBF9F;--ok:#4CAF7D;--wn:#E8A832;--er:#D44C3A;--b:rgba(245,241,232,.08);--b2:rgba(245,241,232,.15)}
-html,body{height:100%;background:var(--bg);color:var(--cr);font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.6}
+html,body{height:100%;background:var(--bg);color:var(--cr);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.65}
 body{display:flex;flex-direction:column}
 .bar{background:var(--s2);border-bottom:1px solid var(--b2);padding:0 24px;display:flex;align-items:stretch;gap:0;flex-shrink:0}
 .brand{font-size:16px;font-weight:600;padding:14px 20px 14px 0;margin-right:20px;border-right:1px solid var(--b);color:var(--cr);display:flex;align-items:center;gap:8px}
@@ -21,13 +21,14 @@ body{display:flex;flex-direction:column}
 .tab.on em{background:var(--s3);border-color:var(--gl);color:var(--acc)}
 .tab.ck em{background:rgba(76,175,125,.1);border-color:rgba(76,175,125,.2);color:var(--ok)}
 .addr-pill{margin-left:auto;align-self:center;font-family:'DM Mono',monospace;font-size:10px;color:var(--c4);background:var(--s1);border:1px solid var(--b);padding:3px 10px;border-radius:3px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:none}
+.tab-sep{color:var(--b2);font-size:15px;align-self:center;padding:0 1px;flex-shrink:0;pointer-events:none;line-height:1}
 .main{flex:1;overflow-y:auto}
 .pane{display:none;padding:28px 32px 60px;max-width:880px;margin:0 auto}
 .pane.on{display:block}
-.info{background:var(--s2);border:1px solid var(--b2);border-radius:5px;padding:10px 14px;margin-bottom:18px;font-size:12px;color:var(--c3)}
+.info{background:var(--s2);border:1px solid var(--b2);border-radius:5px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--c2);line-height:1.5}
 .info b{color:var(--c2)}
-.lbl{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--c3);margin-bottom:4px;display:block}
-.sec{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--c3);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--b)}
+.lbl{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--c3);margin-bottom:5px;display:block;font-weight:500}
+.sec{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:20px 0 10px;padding-bottom:7px;border-bottom:1px solid rgba(143,191,159,.2);font-weight:600}
 input,select,textarea{background:var(--s1);border:1px solid var(--b);color:var(--cr);padding:9px 12px;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .15s;-webkit-appearance:none;appearance:none}
 input:focus,select:focus{border-color:var(--gl)}
 select option{background:var(--s2)}
@@ -43,15 +44,15 @@ input::placeholder{color:var(--c4)}
 .pg-txt{font-size:11px;color:var(--c4)}
 .err-box{background:rgba(212,76,58,.07);border:1px solid rgba(212,76,58,.2);border-radius:4px;padding:9px 13px;font-size:12px;color:var(--c2);margin-bottom:10px;display:none}
 .res{margin-top:20px}
-.card{background:var(--s1);border:1px solid var(--b);border-radius:6px;padding:12px 16px;margin-bottom:10px}
+.card{background:var(--s1);border:1px solid var(--b);border-radius:6px;padding:14px 16px;margin-bottom:10px}
 .card.zone{background:var(--s3);border-color:var(--gl)}
 .card.alert{background:rgba(212,76,58,.07);border-color:rgba(212,76,58,.22)}
-.card-h{display:fle{;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
-.card-body{margin-top:10px;display:none}
+.card-h{display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;gap:8px}
+.card-body{margin-top:10px;padding-top:10px;border-top:1px solid var(--b);display:none}
 .card.open .card-body{display:block}
-.kv{display:grid;grid-template-columns:180px 1fr;gap:8px;padding:4px 0;border-bottom:1px solid var(--b);font-size:12px}
+.kv{display:grid;grid-template-columns:minmax(130px,190px) 1fr;gap:6px 14px;padding:7px 0;border-bottom:1px solid var(--b);font-size:13px;align-items:start}
 .kv:last-child{border:none}
-.k{color:var(--c4);font-size:11px}
+.k{color:var(--c3);font-size:11px;padding-top:1px}
 .v{color:var(--c2)}
 .v.hl{color:var(--cr);font-weight:500}
 .v.ok{color:var(--ok)}
@@ -62,15 +63,15 @@ input::placeholder{color:var(--c4)}
 .b-wn{background:rgba(232,168,50,.1);color:var(--wn);border:1px solid rgba(232,168,50,.2)}
 .b-er{background:rgba(212,76,58,.1);color:var(--er);border:1px solid rgba(212,76,58,.2)}
 .b-na{background:rgba(107,123,141,.08);color:var(--c4);border:1px solid rgba(107,123,141,.15)}
-.score{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--b);border:1px solid var(--b2);border-radius:5px;overflow:hidden;margin-bottom:16px}
-.sc{background:var(--s1);padding:10px 6px;text-align:center}
-.sc-n{font-size:24px;font-weight:600;line-height:1}
-.sc-l{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--c4);margin-top:2px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--b2);border:1px solid var(--b2);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.sc{background:var(--s1);padding:15px 8px;text-align:center}
+.sc-n{font-size:28px;font-weight:700;line-height:1}
+.sc-l{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--c4);margin-top:5px}
 .tag{font-family:'DM Mono',monospace;font-size:10px;padding:2px 7px;border-radius:3px;border:1px solid var(--b2);color:var(--c3);display:inline-block;margin:2px}
 .tag.hl{color:var(--acc);border-color:rgba(143,191,159,.25);background:rgba(143,191,159,.07)}
 .tag.ok{color:var(--ok);border-color:rgba(76,175,125,.25);background:rgba(76,175,125,.07)}
 .tag.wn{color:var(--wn);border-color:rgba(232,168,50,.2);background:rgba(232,168,50,.06)}
-.doc-row{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--s1);border-radius:4px;border:1px solid var(--b);margin-bottom:5px}
+.doc-row{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--s1);border-radius:4px;border:1px solid var(--b);margin-bottom:5px}
 .doc-row.star{border-color:rgba(143,191,159,.3);background:rgba(143,191,159,.04)}
 .doc-path{font-size:9px;font-family:'DM Mono',monospace;color:var(--c4);min-width:100px;flex-shrink:0}
 .doc-info{flex:1}
@@ -99,9 +100,10 @@ input::placeholder{color:var(--c4)}
 @keyframes sp{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .fade{animation:fd .3s ease both}
 @keyframes fd{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.nb{background:rgba(232,168,50,.06);border-left:3px solid var(--wn);padding:8px 11px;font-size:11px;color:var(--c2);margin-top:8px;border-radius:0 4px 4px 0}
+.nb{background:rgba(232,168,50,.06);border-left:3px solid var(--wn);padding:10px 13px;font-size:12px;color:var(--c2);margin-top:10px;border-radius:0 4px 4px 0;line-height:1.5}
 .nb.ok{border-left-color:var(--ok);background:rgba(76,175,125,.06)}
-@media(max-width:640px){.kv{grid-template-columns:1fr}.row{flex-direction:column}}
+.pane>.sec:first-of-type,.pane>.res>.sec:first-child{margin-top:4px}
+@media(max-width:640px){.kv{grid-template-columns:1fr}.row{flex-direction:column}.tab-sep{display:none}.sc-n{font-size:20px}.pane{padding:20px 16px 60px}}
 </style>
 </head>
 <body>
@@ -109,7 +111,9 @@ input::placeholder{color:var(--c4)}
   <div class="brand">SAS Due Diligence <span>Usage interne</span></div>
   <div class="tabs">
     <button class="tab on" id="tb1" onclick="sw(1)"><em id="tn1">1</em> Qualification parcelle</button>
+    <span class="tab-sep">›</span>
     <button class="tab" id="tb2" onclick="sw(2)"><em id="tn2">2</em> PLU Fetcher</button>
+    <span class="tab-sep">›</span>
     <button class="tab" id="tb3" onclick="sw(3)"><em id="tn3">3</em> PLU Reader</button>
   </div>
   <div class="addr-pill" id="apill"></div>
@@ -337,8 +341,8 @@ function renderF(D){
   if(doc.properties.name)h+='<span class="tag">'+esc(doc.properties.name)+'</span>';
   h+='<span class="tag ok">'+files.length+' piÃ¨ces</span></div></div>';
   if(z.properties.libelle){h+='<div class="card zone" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">';h+='<div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:var(--acc);font-weight:500">Zone '+esc(z.properties.libelle)+'</div>';if(z.properties.libelong)h+='<div style="font-size:12px;color:var(--c2)">'+esc(z.properties.libelong)+'</div>';h+='</div>';h+='<a style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--acc);text-decoration:none;border:1px solid rgba(143,191,159,.3);padding:5px 10px;border-radius:3px" href="https://www.geoportail-urbanisme.gouv.fr/map/#tile=1&zoom=18&lon='+D.lon+'&lat='+D.lat+'" target="_blank">â GPU</a>';h+='</div>'}
-  if(tcP){h+='<div style="background:rgba(76,175,125,.05);border:1px solid rgba(76,175,125,.25);border-radius:5px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--c2)"><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);font-weight:600;margin-bottom):2px">â Bonne desserte en transport en commun</div>'+esc(tcP.properties.libelle)+'<div style="font-size:10px;color:var(--c4);margin-top:2px">Impact Art. 12 : obligation stationnement rÃ©duite</div></div>'}
-  else if(z.properties.libelle){h+='<div style="background:rgba(212,76,58,.05);border:1px solid rgba(212,76,58,.2);border-radius:5px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--c2)"><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--er);font-weight:600;margin-bottom):2px">â Hors pÃ©rimÃ¨tre bonne desserte TC</div>Obligation stationnement pleine applicable.</div>'}
+  if(tcP){h+='<div style="background:rgba(76,175,125,.05);border:1px solid rgba(76,175,125,.25);border-radius:5px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--c2)"><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);font-weight:600;margin-bottom:2px">â Bonne desserte en transport en commun</div>'+esc(tcP.properties.libelle)+'<div style="font-size:10px;color:var(--c4);margin-top:2px">Impact Art. 12 : obligation stationnement rÃ©duite</div></div>'}
+  else if(z.properties.libelle){h+='<div style="background:rgba(212,76,58,.05);border:1px solid rgba(212,76,58,.2);border-radius:5px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--c2)"><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--er);font-weight:600;margin-bottom:2px">â Hors pÃ©rimÃ¨tre bonne desserte TC</div>Obligation stationnement pleine applicable.</div>'}
   var op=ps.filter(function(p){return p.properties&&p.properties.libelle&&p!==tcP});
   if(op.length){h+='<div class="sec">Prescriptions sur la parcelle</div>';op.forEach(function(p){if(p.properties.libelle)h+='<div style="font-size:11px;color:var(--c3);padding:5px 10px;background:var(--s1);border-radius:4px;border-left:2px solid var(--wn);margin-bottom:4px">'+esc(p.properties.libelle)+'</div>'})}
   if(files.length){h+='<div class="sec">PiÃ¨ces Ã©crites ('+files.length+')</div>';sorted.forEach(function(file){var isR=reg&&file.name===reg.name;var url=base+file.name;h+='<div class="doc-row'+(isR?' star':'')+'"><div class="doc-path">'+esc(file.path||'â')+'</div><div class="doc-info"><div class="doc-t">'+(isR?'<b>â '+esc(file.title)+'</b>':esc(file.title||file.name))+'</div><div class="doc-n">'+esc(file.name)+'</div></div><div class="doc-btns"><a class="dbtn dbtn-o" href="'+esc(url)+'" target="_blank">â PDF</a>'+(isR?'<button class="dbtn dbtn-r" onclick="toReader(\''+esc(url)+'\',\''+esc(file.name)+'\')">â Reader</button>':'')+'</div></div>'})}
@@ -346,7 +350,7 @@ function renderF(D){
   h+='</div>';
   $('fr').style.display='block';$('fr').innerHTML=h;
 }
-function toReader(url,name){window.open(url,'_blank');sw3();var e=$('re');e.style.display='block';e.style.background='rgba(143,191,159,.07)';e.style.borderColor='rgba(143,191,159,.2)';e.style.color='var(--acc)';e.textContent='ð '+name+' â PDF ouvert. Une fois tÃ©lÃ©chargÃ©, glisse-le dans la zone ci-dessous.'}
+function toReader(url,name){window.open(url,'_blank');sw(3);var e=$('re');e.style.display='block';e.style.background='rgba(143,191,159,.07)';e.style.borderColor='rgba(143,191,159,.2)';e.style.color='var(--acc)';e.textContent='ð '+name+' â PDF ouvert. Une fois tÃ©lÃ©chargÃ©, glisse-le dans la zone ci-dessous.'}
 
 var rdrop=$('rdrop');
 rdrop.addEventListener('dragover',function(e){e.preventDefault();rdrop.classList.add('drag')});
